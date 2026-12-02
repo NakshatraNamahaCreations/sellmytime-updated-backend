@@ -256,11 +256,11 @@ exports.uploadPhoto = handle(async (req, res) => {
     return fail(res, 404, "Create your profile before uploading photos");
   }
 
-  if (profile.photos.length >= 6) {
+  if (profile.photos.length >= 5) {
     if (req.file.filename) {
       await cloudinary.uploader.destroy(req.file.filename).catch(() => {});
     }
-    return fail(res, 400, "You can upload a maximum of 6 photos");
+    return fail(res, 400, "You can upload a maximum of 5 photos");
   }
 
   const url = req.file.path || req.file.secure_url || "";
