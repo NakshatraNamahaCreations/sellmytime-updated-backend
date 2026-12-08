@@ -147,6 +147,8 @@ function publicProfile(doc, opts = {}) {
     languages: p.languages || [],
     interests: p.interests || [],
     status: p.status,
+    viewCount: p.viewCount || 0,
+    likeCount: p.likeCount || 0,
     createdAt: p.createdAt,
   };
 

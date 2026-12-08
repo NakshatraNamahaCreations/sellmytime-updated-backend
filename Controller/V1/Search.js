@@ -313,5 +313,31 @@ exports.viewProfile = handle(async (req, res) => {
   data.connectionId = connection ? String(connection._id) : null;
   data.isOwner = isOwner;
 
+  // Increment viewCount for every non-owner view (fire-and-forget)
+  if (!isOwner) {
+    V1Profile.updateOne({ _id: profile._id }, { $inc: { viewCount: 1 } }).catch(() => {});
+  }
+
   return ok(res, data, "Profile loaded");
+});
+
+/**
+ * POST /api/v1/search/:experience/profile/:profileId/like
+ * Increments the like counter by 1. Called when a viewer favourites a profile.
+ */
+exports.likeProfile = handle(async (req, res) => {
+  await requireUser(req);
+  const experience = requireExperience(req.params.experience);
+  const { profileId } = req.params;
+
+  if (!isId(profileId)) throw { status: 404, message: "Profile not found" };
+
+  const result = await V1Profile.updateOne(
+    { _id: profileId, experience, isDeleted: false, status: "published" },
+    { $inc: { likeCount: 1 } }
+  );
+
+  if (!result.matchedCount) throw { status: 404, message: "Profile not found" };
+
+  return ok(res, { liked: true }, "Liked");
 });

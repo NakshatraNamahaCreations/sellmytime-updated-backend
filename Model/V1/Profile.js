@@ -115,6 +115,10 @@ const v1ProfileSchema = new mongoose.Schema(
       index: true,
     },
 
+    // ── Engagement counters ───────────────────────────────────
+    viewCount: { type: Number, default: 0, min: 0 },
+    likeCount: { type: Number, default: 0, min: 0 },
+
     // ── Moderation ────────────────────────────────────────────
     isHidden: { type: Boolean, default: false, index: true }, // set by admin on report
     hiddenReason: { type: String, default: "" },
