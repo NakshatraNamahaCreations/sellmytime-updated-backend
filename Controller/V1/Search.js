@@ -80,6 +80,10 @@ function parseFilters(query, experience) {
     if (f.language) f.applied += 1;
   }
 
+  // ── Name / keyword search ─────────────────────────────────────
+  f.q = String(query.q || "").trim().slice(0, 80);
+  if (f.q) f.applied += 1;
+
   // ── Paging ────────────────────────────────────────────────────
   f.page = Math.max(1, Number(query.page) || 1);
   f.limit = Math.min(50, Math.max(1, Number(query.limit) || 20));
@@ -134,6 +138,7 @@ exports.search = handle(async (req, res) => {
   if (f.interests.length) match.interests = { $in: f.interests };
   if (f.maritalStatus) match.maritalStatus = f.maritalStatus;
   if (f.language) match.languages = new RegExp(`^${esc(f.language)}$`, "i");
+  if (f.q) match.displayName = new RegExp(esc(f.q), "i");
 
   const skip = (f.page - 1) * f.limit;
   let rows = [];

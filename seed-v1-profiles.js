@@ -38,6 +38,8 @@ const v1ProfileSchema = new mongoose.Schema({
   languages:    { type: [String], default: [] },
   interests:    { type: [String], default: [] },
   maritalStatus:{ type: String, default: "" },
+  viewCount:    { type: Number, default: 0 },
+  likeCount:    { type: Number, default: 0 },
   status:       { type: String, enum: ["draft", "published", "paused"], default: "published" },
   isHidden:     { type: Boolean, default: false },
   isDeleted:    { type: Boolean, default: false },
@@ -49,9 +51,9 @@ const V1Profile = mongoose.model("V1Profile", v1ProfileSchema, "v1profiles");
 const CITIES = [
   { city: "Chennai",    state: "Tamil Nadu",    coords: [80.2707, 13.0827] },
   { city: "Mumbai",     state: "Maharashtra",   coords: [72.8777, 19.0760] },
-  { city: "Bangalore",  state: "Karnataka",     coords: [77.5946, 12.9716] },
+  { city: "Bengaluru",  state: "Karnataka",     coords: [77.5946, 12.9716] },
   { city: "Hyderabad",  state: "Telangana",     coords: [78.4867, 17.3850] },
-  { city: "Delhi",      state: "Delhi",         coords: [77.1025, 28.7041] },
+  { city: "New Delhi",  state: "Delhi",         coords: [77.2090, 28.6139] },
   { city: "Pune",       state: "Maharashtra",   coords: [73.8567, 18.5204] },
   { city: "Kolkata",    state: "West Bengal",   coords: [88.3639, 22.5726] },
   { city: "Jaipur",     state: "Rajasthan",     coords: [75.7873, 26.9124] },
@@ -88,6 +90,18 @@ const PHOTOS = {
   m8:  M("1506794778202-cad84cf45f1d"),  // Indian man
   m9:  M("1552374196-1ab2a1c593e8"),     // South Asian man portrait
   m10: M("1535713875002-d1d0cf5e1521"),  // Indian man close-up
+
+  // Bangalore ladies — fresh high-quality South Asian women portraits
+  b1:  W("1534528741775-53994a69daeb"),  // Bangalore lady 1
+  b2:  W("1570295999919-56ceb5ecca61"),  // Bangalore lady 2
+  b3:  W("1552508744-1696d9464564"),     // Bangalore lady 3
+  b4:  W("1544005313-94ddf0286df2"),     // Bangalore lady 4
+  b5:  W("1531746020798-e6953c6e8e04"),  // Bangalore lady 5
+  b6:  W("1587614382346-28823be417a1"),  // Bangalore lady 6
+  b7:  W("1543269824-bfc65b9d75c8"),     // Bangalore lady 7
+  b8:  W("1611784601-9c40e3a67f78"),     // Bangalore lady 8
+  b9:  W("1583394838336-acd977736f90"),  // Bangalore lady 9
+  b10: W("1620932255-1a0dbab18c24"),     // Bangalore lady 10
 };
 
 const SEED_PROFILES = [
@@ -113,6 +127,18 @@ const SEED_PROFILES = [
   { phone:"+919900000018", name:"Prashanth Kumar", dob:"1987-06-13", gender:"male",   bio:"Veterinarian and fitness enthusiast. Looking for a genuine connection and a partner for life.",            photo:PHOTOS.m9,  city:2, interests:["fitness","nature","food"],       languages:["Kannada","Telugu","English"], experience:"matrimony", maritalStatus:"never_married" },
   { phone:"+919900000019", name:"Ritu Agarwal",    dob:"1997-03-17", gender:"female", bio:"Fashion designer with a passion for travel. Looking for someone as curious about the world as I am.",      photo:PHOTOS.w10, city:7, interests:["travel","art","coffee"],         languages:["Hindi","English"],            experience:"matrimony", maritalStatus:"never_married" },
   { phone:"+919900000020", name:"Senthil Murugan", dob:"1989-11-04", gender:"male",   bio:"Civil engineer and music lover. Family comes first — looking for a partner who feels the same.",           photo:PHOTOS.m10, city:9, interests:["music","food","movies"],         languages:["Tamil","English"],            experience:"matrimony", maritalStatus:"never_married" },
+
+  // ── Bangalore ladies (10 female profiles) ─────────────────────
+  { phone:"+919900000021", name:"Nandini Gowda",   dob:"1998-03-14", gender:"female", bio:"Software engineer at a Bangalore startup. Love filter coffee, rain-soaked rides and late-night conversations.", photo:PHOTOS.b1,  city:2, interests:["coffee","conversation","music"],  languages:["Kannada","English","Hindi"],   experience:"companionship", viewCount:1840, likeCount:148 },
+  { phone:"+919900000022", name:"Deepika Rao",     dob:"1996-07-22", gender:"female", bio:"Dance teacher and foodie. Bangalore's street food is my therapy — come explore it with me!",                   photo:PHOTOS.b2,  city:2, interests:["food","art","music"],            languages:["Kannada","Telugu","English"],  experience:"companionship", viewCount:2210, likeCount:201 },
+  { phone:"+919900000023", name:"Sahana Murthy",   dob:"1999-11-08", gender:"female", bio:"UX designer who loves weekend treks to Nandi Hills and cozy bookstores in Indiranagar.",                         photo:PHOTOS.b3,  city:2, interests:["travel","reading","nature"],     languages:["Kannada","English"],           experience:"companionship", viewCount:1560, likeCount:132 },
+  { phone:"+919900000024", name:"Preethi Shetty",  dob:"1995-05-30", gender:"female", bio:"Marketing manager, yoga lover and very passionate about Bangalore's indie music scene.",                          photo:PHOTOS.b4,  city:2, interests:["yoga","music","coffee"],          languages:["Kannada","Tulu","English"],    experience:"companionship", viewCount:1990, likeCount:179 },
+  { phone:"+919900000025", name:"Ashwini Kulkarni",dob:"1997-09-18", gender:"female", bio:"Architect and amateur painter. Happiest when exploring old Bangalore with a camera in hand.",                    photo:PHOTOS.b5,  city:2, interests:["art","travel","walking"],        languages:["Kannada","Marathi","English"], experience:"companionship", viewCount:1720, likeCount:155 },
+  { phone:"+919900000026", name:"Kaveri Hegde",    dob:"1994-01-25", gender:"female", bio:"Doctor working in Jayanagar. Looking for a kind soul to share quiet dinners and long drives with.",              photo:PHOTOS.b6,  city:2, interests:["food","movies","nature"],        languages:["Kannada","English"],           experience:"matrimony", maritalStatus:"never_married", viewCount:2450, likeCount:218 },
+  { phone:"+919900000027", name:"Bhavana Reddy",   dob:"1993-08-03", gender:"female", bio:"Finance professional with a love for travel and good food. Looking for a genuine partner to build a life with.", photo:PHOTOS.b7,  city:2, interests:["travel","food","fitness"],       languages:["Kannada","Telugu","English"],  experience:"matrimony", maritalStatus:"never_married", viewCount:2680, likeCount:242 },
+  { phone:"+919900000028", name:"Sindhu Nair",     dob:"1996-12-11", gender:"female", bio:"HR manager and book club founder. I believe great conversations build great relationships.",                       photo:PHOTOS.b8,  city:2, interests:["reading","conversation","yoga"], languages:["Kannada","Malayalam","English"],experience:"matrimony", maritalStatus:"never_married", viewCount:2100, likeCount:189 },
+  { phone:"+919900000029", name:"Trisha Bhat",     dob:"1992-04-07", gender:"female", bio:"Professor at a Bangalore college. Intellectual, warm and ready for the next chapter.",                            photo:PHOTOS.b9,  city:2, interests:["reading","art","coffee"],        languages:["Kannada","English","Hindi"],   experience:"matrimony", maritalStatus:"never_married", viewCount:1880, likeCount:163 },
+  { phone:"+919900000030", name:"Mridula Kamath",  dob:"1990-06-19", gender:"female", bio:"Entrepreneur running a homegrown brand. Looking for someone who values warmth, honesty and shared dreams.",       photo:PHOTOS.b10, city:2, interests:["food","travel","conversation"],  languages:["Kannada","Konkani","English"], experience:"matrimony", maritalStatus:"never_married", viewCount:3010, likeCount:271 },
 ];
 
 function jitter(coord) { return coord + (Math.random() - 0.5) * 0.018; }
@@ -136,12 +162,17 @@ async function seed() {
 
     const existing = await V1Profile.findOne({ userId: user._id, experience: p.experience });
     if (existing) {
-      // Update photo to new high-quality URL
+      const loc = CITIES[p.city];
       await V1Profile.updateOne(
         { _id: existing._id },
-        { $set: { profilePhoto: p.photo, photos: [{ url: p.photo, publicId: "" }] } }
+        { $set: {
+          profilePhoto: p.photo,
+          photos: [{ url: p.photo, publicId: "" }],
+          city: loc.city,
+          state: loc.state,
+        }}
       );
-      console.log(`  UPDATE [${p.experience}] ${p.name}`);
+      console.log(`  UPDATE [${p.experience}] ${p.name} — ${loc.city}`);
       updated++; continue;
     }
 
@@ -156,6 +187,8 @@ async function seed() {
       languages: p.languages, interests: p.interests,
       maritalStatus: p.maritalStatus || "",
       status: "published", isHidden: false, isDeleted: false,
+      ...(p.viewCount != null ? { viewCount: p.viewCount } : {}),
+      ...(p.likeCount  != null ? { likeCount:  p.likeCount  } : {}),
     });
     console.log(`  CREATE [${p.experience}] ${p.name} — ${loc.city}`);
     updated++;
